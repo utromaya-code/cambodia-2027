@@ -50,6 +50,7 @@ const [moto, road] = pricing.options;
       <p class="hero__price-note">
         {moto.priceHuman} на байке · {road.priceHuman} в микроавтобусе
       </p>
+      <p class="hero__seats">{pricing.seatsLeft}</p>
     </div>
 
     <div data-hero-anim class="hero__actions">
@@ -99,6 +100,7 @@ const [moto, road] = pricing.options;
     z-index: -2;
     inset: 0;
     background:
+      linear-gradient(to bottom, rgb(20 11 7 / 0.6) 0%, transparent 9rem),
       linear-gradient(
         to top,
         rgb(22 12 7 / 0.92) 0%,
@@ -238,8 +240,8 @@ const [moto, road] = pricing.options;
 
   .hero__price-note {
     max-width: 18rem;
-    color: rgb(255 253 247 / 0.62);
-    font-size: 0.74rem;
+    color: rgb(255 253 247 / 0.72);
+    font-size: 0.8125rem;
     line-height: 1.4;
   }
 
@@ -291,11 +293,19 @@ const [moto, road] = pricing.options;
     text-underline-offset: 0.3rem;
   }
 
+  .hero__seats {
+    margin-top: 0.6rem;
+    color: #ffd166;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
   .hero__note {
     max-width: 42ch;
     margin-top: 0.85rem;
-    color: rgb(255 253 247 / 0.58);
-    font-size: 0.73rem;
+    color: rgb(255 253 247 / 0.72);
+    font-size: 0.875rem;
     line-height: 1.45;
   }
 
@@ -321,6 +331,7 @@ const [moto, road] = pricing.options;
 
     .hero__scrim {
       background:
+        linear-gradient(to bottom, rgb(20 11 7 / 0.6) 0%, transparent 9rem),
         linear-gradient(
           to right,
           rgb(20 11 7 / 0.84) 0%,
@@ -347,7 +358,7 @@ const [moto, road] = pricing.options;
     }
 
     .hero__links a {
-      color: rgb(255 253 247 / 0.76);
+      color: rgb(255 253 247 / 0.92);
       transition: color 0.2s ease;
     }
 

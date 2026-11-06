@@ -108,6 +108,10 @@
 
   /* Флуидная шкала: один источник размеров для всей страницы */
   --step--1: clamp(0.83rem, 0.79rem + 0.2vw, 0.94rem);
+  /* Подписи и примечания, которые читают как текст: на телефоне не меньше 15 px */
+  --step-note: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  /* Оранжевый для текста на тёмно-зелёном и графитовом фоне (контраст от 5:1) */
+  --laterite-on-dark: #f4a582;
   --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
   --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
   --step-2: clamp(1.45rem, 1.25rem + 1vw, 2.1rem);
@@ -462,7 +466,7 @@ figure {
 
 figcaption {
   margin-top: 0.7rem;
-  font-size: var(--step--1);
+  font-size: var(--step-note);
   color: var(--ink-mute);
 }
 

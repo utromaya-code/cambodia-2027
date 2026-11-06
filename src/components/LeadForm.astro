@@ -64,11 +64,6 @@ const commentPlaceholder = isRetreat
         </label>
       </div>
 
-      <label class="field">
-        <span class="field__label">Email <em>— по желанию</em></span>
-        <input type="email" name="email" autocomplete="email" />
-        <span class="field__error" data-error-for="email"></span>
-      </label>
 
       {
         isRetreat ? (
@@ -171,7 +166,7 @@ const commentPlaceholder = isRetreat
     grid-template-columns: auto 1fr;
     gap: 0.7rem;
     align-items: start;
-    font-size: var(--step--1);
+    font-size: var(--step-note);
     color: color-mix(in srgb, var(--paper) 78%, transparent);
   }
 
@@ -273,7 +268,7 @@ const commentPlaceholder = isRetreat
     padding: 0.6rem 1.1rem;
     border: 1px solid var(--rule);
     border-radius: 999px;
-    font-size: var(--step--1);
+    font-size: var(--step-note);
     cursor: pointer;
     transition:
       background-color 0.2s ease,
@@ -307,13 +302,13 @@ const commentPlaceholder = isRetreat
   .lead__note {
     max-width: 58ch;
     margin-top: 1.4rem;
-    font-size: var(--step--1);
+    font-size: var(--step-note);
     color: color-mix(in srgb, var(--paper) 70%, transparent);
   }
 
   .lead__alt {
     margin-top: 1.6rem;
-    font-size: var(--step--1);
+    font-size: var(--step-note);
     color: color-mix(in srgb, var(--paper) 70%, transparent);
   }
 

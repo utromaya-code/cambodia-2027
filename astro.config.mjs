@@ -23,7 +23,8 @@ export default defineConfig({
   integrations: [
     // Политику конфиденциальности в поиск не отдаём: она помечена noindex,
     // и держать её в sitemap было бы противоречием.
-    sitemap({ filter: (page) => !page.includes('/privacy') }),
+    // /island — дополнение для участников Камбоджи, в поиск отдаём /retreat
+    sitemap({ filter: (page) => !page.includes('/privacy') && !page.includes('/island') }),
   ],
   build: {
     inlineStylesheets: 'auto',

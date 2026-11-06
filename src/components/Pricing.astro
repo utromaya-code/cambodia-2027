@@ -7,6 +7,7 @@ import { pricing, priceIncludes } from '../data/pricing';
     <p class="kicker reveal">Стоимость</p>
     <h2 class="section__title reveal">{pricing.title}</h2>
     <p class="section__lead reveal">{pricing.lead}</p>
+    <p class="pricing__seats reveal">{pricing.seatsLeft}</p>
 
     <ul class="pricing__cards">
       {
@@ -80,6 +81,13 @@ import { pricing, priceIncludes } from '../data/pricing';
 </section>
 
 <style>
+  .pricing__seats {
+    margin-top: 1rem;
+    color: #ffd166;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
   .incl {
     margin-top: clamp(2.5rem, 6vw, 4rem);
     padding-top: clamp(1.8rem, 4vw, 2.6rem);
@@ -110,7 +118,7 @@ import { pricing, priceIncludes } from '../data/pricing';
     margin: 0.9rem 0 0;
     padding: 0;
     list-style: none;
-    font-size: var(--step--1);
+    font-size: var(--step-0);
     line-height: 1.45;
   }
 
@@ -172,13 +180,13 @@ import { pricing, priceIncludes } from '../data/pricing';
     padding: 1.2rem 0 0;
     border-top: 1px solid var(--rule);
     list-style: none;
-    font-size: var(--step--1);
+    font-size: var(--step-0);
     line-height: 1.45;
   }
 
   .incl__ask {
     margin-top: 1.2rem;
-    font-size: var(--step--1);
+    font-size: var(--step-note);
     color: color-mix(in srgb, var(--paper) 70%, transparent);
   }
 
@@ -227,7 +235,7 @@ import { pricing, priceIncludes } from '../data/pricing';
     margin-top: 0.6rem;
     padding-top: 1.1rem;
     border-top: 1px solid var(--rule);
-    font-size: var(--step--1);
+    font-size: var(--step-0);
     color: color-mix(in srgb, var(--paper) 78%, transparent);
   }
 
