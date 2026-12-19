@@ -41,7 +41,7 @@ const commentPlaceholder = isRetreat
     <h2 class="section__title reveal">{title}</h2>
     <p class="section__lead reveal">{lead}</p>
 
-    <form
+    <form method="post"
       class="form reveal"
       id="lead-form"
       novalidate
@@ -130,7 +130,8 @@ const commentPlaceholder = isRetreat
       </label>
       <span class="field__error" data-error-for="consent"></span>
 
-      <button class="btn btn--wide" type="submit">Отправить заявку</button>
+      <button class="btn btn--wide" type="submit">Продолжить в Telegram</button>
+      <p data-handoff-note>Откроется чат с Андреем. Чтобы он получил заявку, нажмите «Отправить» в Telegram.</p>
 
       <p class="form__status" role="status" aria-live="polite" data-form-status></p>
     </form>
@@ -433,7 +434,7 @@ const commentPlaceholder = isRetreat
         mode: (data.get('mode') as Lead['mode']) ?? 'unsure',
         island: (data.get('island') as Lead['island']) ?? 'unsure',
         comment: String(data.get('comment') ?? '').trim() || undefined,
-        page: location.href,
+        page: location.origin + location.pathname,
         referrer: document.referrer,
         utm: collectUtm(),
       };
@@ -456,7 +457,9 @@ const commentPlaceholder = isRetreat
         const leadSource = form.dataset.leadSource;
         track('lead_form_telegram_handoff', { mode: lead.mode, island: lead.island });
         status.dataset.tone = 'ok';
-        status.textContent = 'Открываем Telegram с готовой заявкой…';
+        status.textContent = 'Нажмите «Отправить» в Telegram. Если чат не открылся, напишите Андрею по ссылке ниже.';
+        button.disabled = false;
+        submitting = false;
         window.location.href = buildTelegramLeadUrl(lead, telegram, leadSource);
         return;
       } else {

@@ -68,7 +68,7 @@ const structuredData = [
       address: { '@type': 'PostalAddress', addressCountry: 'KH' },
     },
     performer: retreatLeaders.map((l) => ({ '@type': 'Person', name: l.name })),
-    organizer: { '@type': 'Organization', name: 'Vsemaya', url: trip.contacts.telegram },
+    organizer: { '@type': 'Organization', name: 'Клуб путешествий «Шуньята»', '@id': 'https://shunyata-club.ru/#club', url: 'https://shunyata-club.ru/' },
     ...(isReady(retreat.price.value)
       ? {
           offers: {
@@ -76,7 +76,7 @@ const structuredData = [
             price: String(retreat.price.amount),
             priceCurrency: retreat.price.currency,
             availability: 'https://schema.org/LimitedAvailability',
-            url: Astro.site ? new URL('/retreat', Astro.site).href : undefined,
+            url: Astro.site ? new URL('/retreat/', Astro.site).href : undefined,
           },
         }
       : {}),

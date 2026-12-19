@@ -61,7 +61,7 @@ export const trip = {
 
   /** Требования к участнику за рулём. */
   riding: {
-    minimumExperience: TODO_CONTENT as Pending<string>,
+    minimumExperience: 'Большой стаж не требуется. Важно уверенно управлять мотоциклом.' as Pending<string>,
     licenseCategory: TODO_CONTENT as Pending<string>,
     internationalPermit: TODO_CONTENT as Pending<string>,
     mandatoryGear: TODO_CONTENT as Pending<readonly string[]>,
@@ -141,7 +141,7 @@ export const trip = {
 export const hero = {
   kicker: 'Камбоджа',
   title: 'Дорога на юг',
-  lead: 'Авторское путешествие от Ангкора до моря. Десять дней через деревни, джунгли, горы и побережье — на байке или в микроавтобусе.',
+  lead: 'Авторское путешествие от Ангкора до моря. 11 дней, из них 10 в дороге. Выбирайте байк или микроавтобус. Маршрут и отели общие.',
   dates: trip.dates.humanShort,
   note: 'Оставьте заявку — обсудим формат поездки и ответим на вопросы.',
   cta: 'Забронировать место',
